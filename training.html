@@ -13,7 +13,7 @@
 </head>
 <style>
   :root {
-      --bg: #ffffff;
+      --bg:#dedcdc;
       --text: #222222;
       --muted: #040507;
       --primary: hwb(211 0% 22%);
@@ -462,6 +462,28 @@
         padding: 0;
       }
     }
+
+    /* Back to Top Button */
+#backToTop {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  padding: 14px 18px;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+  display: none; /* Hidden by default */
+  transition: all 0.3s ease;
+}
+
+#backToTop:hover {
+  background-color: #0056b3;
+  transform: scale(1.1);
+}
 </style>
 
 <body>
@@ -477,8 +499,10 @@
 
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
+        <li><a href="about.html">About Techno</a></li>
+        <li><a href="team.html">Our Team</a></li>
         <li><a href="products.html">Products</a></li>
+        <li><a href="project.html">Projects</a></li>
         <li><a class="active" href="training.html">Training</a></li>
         <li><a href="contact.html">Contact</a></li>
         <!-- <li><a href="developers.html">Our Developers</a></li> -->
@@ -553,7 +577,8 @@
       <div>
         <h4 class="h5">Company</h4>
         <ul class="footer-links">
-          <li><a href="about.html">About</a></li>
+          <li><a href="about.html">About Techno</a></li>
+          <li><a href="team.html">Our Team</a></li>
           <li><a href="products.html">Products</a></li>
           <li><a href="training.html">Training</a></li>
           <li><a href="contact.html">Contact</a></li>
@@ -575,6 +600,55 @@
     </div>
     <div class="container small muted center py-16">© 2025 Techno SMS Enterprise. All rights reserved.</div>
   </footer>
+
+  <!-- Back to Top Button -->
+  <button id="backToTop" title="Go to top">↑</button>
+
+  <script>
+    // Show button when scrolling down
+    const backToTop = document.getElementById("backToTop");
+    window.onscroll = function() {
+      if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+        backToTop.style.display = "block";
+      } else {
+        backToTop.style.display = "none";
+      }
+    };
+
+    // Smooth scroll to top when clicked
+    backToTop.onclick = function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+  </script>
+
+  <script src="/script.js"></script>
+  <script>
+   
+  const hamburger = document.querySelector('.hamburger');
+  const navLinks = document.querySelector('.nav-links');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    navLinks.classList.toggle('active');
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.nav') && navLinks.classList.contains('active')) {
+      hamburger.classList.remove('active');
+      navLinks.classList.remove('active');
+    }
+  });
+
+  // Close menu when clicking on a link
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      navLinks.classList.remove('active');
+    });
+  });
+
+
+  </script>
   <script>
        const hamburger = document.querySelector('.hamburger');
     const navLinks = document.querySelector('.nav-links');
